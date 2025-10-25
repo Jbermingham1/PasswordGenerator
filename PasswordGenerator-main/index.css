@@ -1,0 +1,175 @@
+/* ========== MATRIX THEME TOKENS ========== */
+:root{
+  /* Core palette */
+  --bg-0: #050607;              /* near-black */
+  --bg-1: #0a0f0a;              /* deep green-black */
+  --panel: #111614;             /* card surface */
+  --panel-2: #0f1412;
+
+  /* Matrix greens (neon + muted) */
+  --mx-neon: #39ff14;           /* primary neon green */
+  --mx-neon-2: #00f260;         /* second neon for gradients */
+  --mx-muted: #8affc1;          /* readable on dark */
+  --mx-dim: #3fe39b;            /* mid accent */
+  --text: #e6f5e9;              /* primary text */
+  --muted: #9bb5a2;             /* secondary text */
+
+  /* FX */
+  --ring: 3px solid rgba(57,255,20,.55);
+  --glow: 0 0 10px rgba(57,255,20,.25), 0 0 30px rgba(57,255,20,.12);
+  --chip-glow: 0 0 0 1px rgba(57,255,20,.15), 0 12px 25px rgba(0,0,0,.45);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --space-1: 8px; --space-2: 12px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
+  --maxw: 860px;
+
+  /* Typography */
+  --sans: system-ui, -apple-system, Segoe UI, Inter, Roboto, Ubuntu, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Motion */
+  --easing: cubic-bezier(.25,.9,.25,1);
+  --dur-1: 120ms; --dur-2: 220ms;
+}
+
+/* Dark mode just nudges contrast a bit further */
+@media (prefers-color-scheme: dark){
+  :root{
+    --panel: #0f1512;
+    --panel-2: #0c120f;
+  }
+}
+
+/* ========== BASE ========== */
+*{ box-sizing:border-box }
+html,body{ height:100% }
+html{ color-scheme:dark }
+body{
+  margin:0;
+  background:
+    /* subtle vignette */
+    radial-gradient(1200px 600px at 50% -20%, rgba(57,255,20,.08), transparent 65%),
+    /* faint diagonal grid */
+    linear-gradient(115deg, rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(295deg, rgba(255,255,255,.02) 1px, transparent 1px),
+    var(--bg-0);
+  background-size:
+    auto,
+    22px 22px,
+    22px 22px,
+    auto;
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* optional scanlines (very subtle) */
+body::after{
+  content:"";
+  pointer-events:none;
+  position:fixed; inset:0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.02), rgba(255,255,255,.02) 1px, transparent 2px, transparent 3px);
+  mix-blend-mode: soft-light;
+  opacity: .25;
+}
+
+/* ========== LAYOUT ========== */
+.wrap{ max-width:var(--maxw); margin:0 auto; padding: var(--space-5) var(--space-3) var(--space-5) }
+header{ margin: var(--space-4) 0 var(--space-3) }
+
+.title{
+  margin:0 0 var(--space-2);
+  font-weight:900; letter-spacing:-.02em; line-height:1.05;
+  font-size: clamp(28px, 5vw, 54px);
+  background: linear-gradient(90deg, var(--mx-neon), var(--mx-neon-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 20px rgba(57,255,20,.15);
+}
+.colored-text{ color: inherit } /* gradient already applied */
+
+.sub{
+  margin:0 0 var(--space-4);
+  color: var(--muted);
+  font-size: clamp(15px, 2.2vw, 18px);
+}
+
+/* ========== ACTIONS ========== */
+.actions{ display:flex; gap:var(--space-2); align-items:center; margin-bottom: var(--space-4) }
+
+.btn{
+  appearance:none; border:0; cursor:pointer;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  font-weight:800; letter-spacing: .02em;
+  color: #001a0b;
+  background:
+    linear-gradient(180deg, #65ff38, #39ff14);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.1) inset,
+    0 6px 16px rgba(0,0,0,.45),
+    var(--glow);
+  transition: transform var(--dur-1) var(--easing), box-shadow var(--dur-1) var(--easing), filter var(--dur-1) var(--easing);
+}
+.btn:hover{ transform: translateY(-1px); filter: saturate(1.06); box-shadow: 0 10px 28px rgba(0,0,0,.55), var(--glow) }
+.btn:active{ transform: translateY(0) }
+.btn:focus-visible{ outline: none; box-shadow: 0 0 0 3px rgba(57,255,20,.35), 0 0 0 6px rgba(57,255,20,.15) }
+
+/* ========== DIVIDER ========== */
+.divider{
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(57,255,20,.35), transparent);
+  margin: var(--space-4) 0;
+}
+
+/* ========== GRID ========== */
+.grid{ display:grid; grid-template-columns:1fr; gap: var(--space-3) }
+@media (min-width:640px){ .grid{ grid-template-columns:1fr 1fr } }
+
+/* ========== CHIP (PASSWORD OUTPUT) ========== */
+.chip{
+  position: relative;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  color: var(--mx-muted);
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: clamp(14px, 2.2vw, 18px);
+  display:flex; align-items:center; justify-content:center;
+  min-height: 64px;
+  box-shadow: var(--chip-glow);
+  border: 1px solid rgba(57,255,20,.12);
+  transition: transform var(--dur-1) var(--easing), box-shadow var(--dur-1) var(--easing), border-color var(--dur-1) var(--easing);
+}
+.chip:hover{
+  transform: translateY(-1px);
+  border-color: rgba(57,255,20,.3);
+  box-shadow: 0 12px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(57,255,20,.18);
+}
+.chip:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(57,255,20,.4), 0 0 0 6px rgba(57,255,20,.15);
+}
+
+/* little copy indicator (JS toggles .pulse on copy) */
+@keyframes pulse {
+  0%{ box-shadow: 0 0 0 0 rgba(57,255,20,.45) }
+  70%{ box-shadow: 0 0 0 18px rgba(57,255,20,0) }
+  100%{ box-shadow: 0 0 0 0 rgba(57,255,20,0) }
+}
+.chip.pulse{ animation: pulse 700ms var(--easing) }
+
+/* ========== SR-ONLY ========== */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip: rect(0,0,1px,1px); white-space:nowrap; border:0;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important }
+}
+
+// after setting el.textContent = 'Copied!'
+el.classList.add('pulse');
+setTimeout(() => el.classList.remove('pulse'), 700);
