@@ -11,8 +11,8 @@ const POOL = UPPER + LOWER + DIGITS + SYMBOLS;
 const DEFAULT_LEN = 16;
 
 /* secureIndex(max)
-WHY: DO NOT use Math.rancom() for passwords. it isn't cryptographically secure.
-Ude crypto.getRandomValues and rejection sampling to avoid modulo bias. */
+WHY: DO NOT use Math.random() for passwords. it isn't cryptographically secure.
+Use crypto.getRandomValues and rejection sampling to avoid modulo bias. */
 function secureIndex(max) {
     const buf = new Uint32Array(1);
     
